@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신나는 도서관 놀이터</title>
+    <!-- Jua Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Extra cute styles specific to index if needed */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #FFF;
+            padding: 30px;
+            border-radius: 30px;
+            width: 320px;
+            text-align: center;
+            border: 5px solid #FF99C8;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .admin-input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 3px solid #A9DEF9;
+            border-radius: 15px;
+            box-sizing: border-box;
+            background: #F0F9FF;
+            font-family: 'Jua', sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-main">
+            <h1>🎈 신나는 도서관 놀이터 🎈</h1>
+            <p>책이랑 친구하기, 참 쉽죠?</p>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="menu-grid">
+
+            <!-- Row 1 -->
+            <!-- KWL -> 알고 싶어요 -->
+            <a href="kwl.html" class="menu-item">
+                <span class="icon">🤔</span>
+                <h3>알고 싶어요</h3>
+                <p>내가 무엇을 알고 있나요?</p>
+            </a>
+
+            <!-- Prediction -> 미리 생각하기 -->
+            <a href="predict.html" class="menu-item">
+                <span class="icon">🕵️‍♀️</span>
+                <h3>탐정 놀이</h3>
+                <p>어떤 이야기일까?</p>
+            </a>
+
+            <!-- SQ3R -> 5단계 읽기 (Simplified) -->
+            <a href="sq3r.html" class="menu-item">
+                <span class="icon">📖</span>
+                <h3>꼼꼼히 읽기</h3>
+                <p>다섯 걸음 읽기 대작전!</p>
+            </a>
+
+            <!-- Row 2 -->
+            <!-- Character Analysis -> 인물 친구들 -->
+            <a href="char.html" class="menu-item">
+                <span class="icon">👤</span>
+                <h3>주인공 친구들</h3>
+                <p>누가누가 나올까요?</p>
+            </a>
+
+            <!-- Event Flow -> 이야기 기차 -->
+            <a href="flow.html" class="menu-item">
+                <span class="icon">🛤️</span>
+                <h3>이야기 기차</h3>
+                <p>처음, 중간, 끝을 이어요.</p>
+            </a>
+
+            <!-- Cause & Effect -> 왜 그랬을까? -->
+            <a href="cause.html" class="menu-item">
+                <span class="icon">🔍</span>
+                <h3>왜 그랬을까?</h3>
+                <p>원인과 결과를 찾아요.</p>
+            </a>
+
+            <!-- Row 3 -->
+            <!-- Mindmap -> 생각 주머니 -->
+            <a href="mindmap.html" class="menu-item">
+                <span class="icon">💭</span>
+                <h3>생각 퐁퐁</h3>
+                <p>생각이 쑥쑥 자라나요.</p>
+            </a>
+
+            <!-- Venn -> 닮은꼴 찾기 -->
+            <a href="venn.html" class="menu-item">
+                <span class="icon">👯</span>
+                <h3>닮은꼴 찾기</h3>
+                <p>같은 점과 다른 점!</p>
+            </a>
+
+            <!-- Concept Tree -> 이야기 나무 -->
+            <a href="tree.html" class="menu-item">
+                <span class="icon">🌳</span>
+                <h3>이야기 나무</h3>
+                <p>글의 뼈대를 튼튼하게!</p>
+            </a>
+
+        </div>
+
+        <!-- Restoration of Admin Button & Modal Trigger -->
+        <div style="margin-top: 50px; text-align: center;">
+            <button onclick="openAdminModal()"
+                style="background:none; border:none; color:#FFB5A7; cursor:pointer; font-size:1.2rem; font-family:'Jua';">
+                🗝️ 선생님만 누르세요
+            </button>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 즐거운 독서 교실</p>
+    </footer>
+
+    <!-- Admin Login Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <h3 style="margin-top:0; color:#FF6B6B;">선생님 방문</h3>
+            <div style="text-align:center; margin-bottom:10px; font-size:1rem; color:#888;">
+                비밀번호를 입력해주세요 🤫
+            </div>
+            <input type="text" id="adminId" class="admin-input" placeholder="이름 (admn)" value="admn">
+            <input type="password" id="adminPw" class="admin-input" placeholder="비밀호 (1234)" value="1234">
+            <button onclick="checkAdminLogin()" class="btn-primary"
+                style="width:100%; margin-top:10px; border-radius:15px;">똑똑! 들어가기</button>
+            <button onclick="closeAdminModal()" class="close-modal"
+                style="margin-top:10px; border:none; background:none; cursor:pointer; font-family:'Jua'; color:#999;">닫기</button>
+        </div>
+    </div>
+
+    <script>
+        // Modal Logic
+        const modal = document.getElementById('adminModal');
+
+        function openAdminModal() {
+            modal.style.display = 'flex';
+        }
+
+        function closeAdminModal() {
+            modal.style.display = 'none';
+        }
+
+        function checkAdminLogin() {
+            const id = document.getElementById('adminId').value;
+            const pw = document.getElementById('adminPw').value;
+
+            // Updated Credentials: admn / 1234
+            if (id === 'admn' && pw === '1234') {
+                sessionStorage.setItem('isAdmin', 'true');
+                window.location.href = 'admin.html';
+            } else {
+                alert('어머! 선생님이 아니신가요? 😅');
+            }
+        }
+
+        // Close on outside click
+        window.onclick = function (event) {
+            if (event.target == modal) {
+                closeAdminModal();
+            }
+        }
+    </script>
+</body>
+
+</html>

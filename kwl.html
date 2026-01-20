@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>알고 싶어요 놀이</title>
+    <!-- Jua Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .kwl-column h3 {
+            background: #FFF0F5;
+            padding: 10px;
+            border-radius: 15px;
+            text-align: center;
+            color: #FF6B6B;
+            border: 2px solid #FFB5A7;
+        }
+
+        ::placeholder {
+            color: #AAA;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>🤔 무엇을 알고 있나요?</h1>
+    </header>
+
+    <div class="container">
+        <div class="page-header-actions" style="justify-content: center; gap: 20px;">
+            <a href="index.html" class="back-link">🏡 집으로 가기</a>
+            <button class="print-btn btn-primary" onclick="window.print()">🖨️ 내 생각 저장하기</button>
+        </div>
+
+        <section class="workspace">
+            <h2 style="display:none;">알고 싶어요</h2>
+            <p style="margin-bottom: 2rem; color: #555; text-align:center; font-size:1.2rem;">
+                책을 읽기 전과 후에 내 생각을 적어보아요.
+            </p>
+
+            <div class="kwl-grid">
+                <div class="kwl-column">
+                    <h3>💡 나는 알아요</h3>
+                    <textarea style="height: 400px;" placeholder="나는 이미 이런 내용을 알고 있어요."></textarea>
+                </div>
+                <div class="kwl-column">
+                    <h3>❓ 나는 궁금해요</h3>
+                    <textarea style="height: 400px;" placeholder="책을 보며 무엇이 가장 궁금했나요?"></textarea>
+                </div>
+                <div class="kwl-column">
+                    <h3>🎓 나는 배웠어요</h3>
+                    <textarea style="height: 400px;" placeholder="책을 읽고 새롭게 알게 된 점을 적어보아요."></textarea>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 즐거운 독서 교실</p>
+    </footer>
+
+    <script src="submission.js"></script>
+</body>
+
+</html>
